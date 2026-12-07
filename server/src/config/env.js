@@ -7,6 +7,8 @@ const schema = z.object({
   MONGODB_URI: z
     .string()
     .refine((v) => /^mongodb(\+srv)?:\/\//.test(v), 'must start with mongodb:// or mongodb+srv://'),
+  CLERK_SECRET_KEY: z.string().startsWith('sk_', 'must be the Clerk secret key, starting with sk_'),
+  CLERK_JWT_KEY: z.string().optional(), // optional: lets tokens be checked without a network call
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 })
 

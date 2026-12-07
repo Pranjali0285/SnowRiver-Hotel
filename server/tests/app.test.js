@@ -15,6 +15,7 @@ const env = loadEnv({
   NODE_ENV: 'test',
   CLIENT_ORIGIN: 'http://localhost:5173',
   MONGODB_URI: 'mongodb://localhost:27017/snow-river-test',
+  CLERK_SECRET_KEY: 'sk_test_dummy',
   LOG_LEVEL: 'silent',
 })
 
@@ -62,10 +63,13 @@ describe('T01 scaffold', () => {
     expect(() =>
       loadEnv({ CLIENT_ORIGIN: 'http://localhost:5173', MONGODB_URI: 'http://wrong' }),
     ).toThrow(/mongodb/)
-    const ok = loadEnv({
+    const withDb = {
       CLIENT_ORIGIN: 'http://localhost:5173',
       MONGODB_URI: 'mongodb://localhost:27017/x',
-    })
+    }
+    expect(() => loadEnv(withDb)).toThrow(/CLERK_SECRET_KEY/)
+    expect(() => loadEnv({ ...withDb, CLERK_SECRET_KEY: 'pk_wrong' })).toThrow(/sk_/)
+    const ok = loadEnv({ ...withDb, CLERK_SECRET_KEY: 'sk_test_x' })
     expect(ok.PORT).toBe(5000)
     expect(ok.NODE_ENV).toBe('development')
   })

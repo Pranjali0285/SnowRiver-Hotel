@@ -10,6 +10,7 @@ const env = loadEnv({
   NODE_ENV: 'test',
   CLIENT_ORIGIN: 'http://localhost:5173',
   MONGODB_URI: 'mongodb://localhost:27017/snow-river-test',
+  CLERK_SECRET_KEY: 'sk_test_dummy',
   LOG_LEVEL: 'silent',
 })
 
@@ -54,7 +55,7 @@ describe('T06 public settings', () => {
   it('serves GET /api/v1/settings/public', async () => {
     const fake = new Settings({ mealsNote: 'Meals are available at an extra charge.' })
     const app = createApp(env, {
-      routes: (a) => registerRoutes(a, { settings: { getSettings: async () => fake } }),
+      routes: (a, e) => registerRoutes(a, e, { settings: { getSettings: async () => fake } }),
     })
     const res = await request(app).get('/api/v1/settings/public')
     expect(res.status).toBe(200)

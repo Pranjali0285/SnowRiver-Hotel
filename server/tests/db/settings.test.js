@@ -13,6 +13,7 @@ const env = loadEnv({
   NODE_ENV: 'test',
   CLIENT_ORIGIN: 'http://localhost:5173',
   MONGODB_URI: 'mongodb://localhost:27017/snow-river-test',
+  CLERK_SECRET_KEY: 'sk_test_dummy',
   LOG_LEVEL: 'silent',
 })
 

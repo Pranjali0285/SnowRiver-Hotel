@@ -8,7 +8,7 @@ import { globalLimiter } from './middleware/rateLimit.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 import { healthRouter } from './routes/health.js'
 
-// createApp(env, { routes, limiter }): `routes` is a function that receives the app and mounts
+// createApp(env, { routes, limiter }): `routes` is a function that receives the app and the environment and mounts
 // routes before the 404 and error handlers (later tasks add theirs here); `limiter` replaces
 // the default rate limiter and exists mainly for tests.
 export function createApp(env, { routes, limiter } = {}) {
@@ -30,7 +30,7 @@ export function createApp(env, { routes, limiter } = {}) {
   // needs the raw request body to check the signature.
   app.use(express.json({ limit: '100kb' }))
 
-  routes?.(app)
+  routes?.(app, env)
 
   app.use(notFound)
   app.use(errorHandler())

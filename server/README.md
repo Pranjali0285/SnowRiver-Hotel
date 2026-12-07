@@ -9,6 +9,11 @@ Express API for Snow River Hotel, Manali. Built task by task from the project sp
 3. Network Access: allow your current IP address.
 4. Connect > Drivers: copy the connection string into `MONGODB_URI` in `.env` (replace `<user>`, `<password>` and add the database name `snow-river` before the `?`).
 
+## Set up sign-in (Clerk)
+
+Follow `docs/clerk-setup.md`: add the secret key to `.env`, add the claims to the session token,
+and mark your own account as an admin.
+
 ## Run it
 
 1. Copy `.env.example` to `.env` and fill in `MONGODB_URI`.
